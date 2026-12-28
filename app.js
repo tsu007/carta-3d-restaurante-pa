@@ -13,7 +13,7 @@ const TX = {
   aim: ['Apunta al código QR', 'Point at the QR code'], far: ['Acércate un poco más al código QR', 'Move a little closer to the QR code'], wifi: ['Ese es el QR del wifi. Apunta al de la carta', 'That is the Wi-Fi code. Point at the menu code'], other: ['Este QR no es de Restaurante Palestina', 'This code is not from Restaurante Palestina'],
   lost: ['Vuelve a apuntar al QR para dejar el plato en la mesa', 'Point at the QR again to put the dish back on the table'], turn: ['Arrastra para girar. Pellizca para ampliar', 'Drag to turn. Pinch to zoom'],
   no: ['No se ha podido usar la cámara aquí. Si acabas de dar permiso, pulsa otra vez. Si no, abre esta página en Safari o Chrome.', 'The camera could not be used here. If you just allowed it, tap again. Otherwise open this page in Safari or Chrome.'], none: ['Este dispositivo no tiene cámara disponible. Puedes ver la carta sin ella.', 'No camera was found on this device. You can still view the menu without it.'],
-  ill: ['Modelo ilustrativo', 'Illustrative model'], cov: ['Sin vista 3D todavía', 'No 3D view yet'], sign: ['Vista 3D en preparación', '3D view in progress'], menu: ['La carta', 'The menu'], back: ['Volver al 3D', 'Back to 3D'], ask: ['Si tienes alguna alergia o intolerancia, consulta siempre a nuestro personal antes de pedir. Pan extra 0,50 €.', 'If you have any allergy or intolerance, always speak to our staff before ordering. Extra bread €0.50.']
+  ill: ['Modelo ilustrativo', 'Illustrative model'], cov: ['Sin vista 3D todavía', 'No 3D view yet'], sign: ['Vista 3D en preparación', '3D view in progress'], less: ['Pantalla completa', 'Full screen'], more: ['Mostrar los detalles', 'Show details'], menu: ['La carta', 'The menu'], back: ['Volver al 3D', 'Back to 3D'], ask: ['Si tienes alguna alergia o intolerancia, consulta siempre a nuestro personal antes de pedir. Pan extra 0,50 €.', 'If you have any allergy or intolerance, always speak to our staff before ordering. Extra bread €0.50.']
 };
 const AL = { gluten: ['Gluten', 'Gluten'], crustaceos: ['Crustáceos', 'Crustaceans'], huevos: ['Huevos', 'Eggs'], pescado: ['Pescado', 'Fish'], cacahuetes: ['Cacahuetes', 'Peanuts'], soja: ['Soja', 'Soya'], lacteos: ['Lácteos', 'Milk'], apio: ['Apio', 'Celery'], frutos: ['Frutos de cáscara', 'Tree nuts'], sesamo: ['Sésamo', 'Sesame'], sulfitos: ['Sulfitos', 'Sulphites'], moluscos: ['Moluscos', 'Molluscs'], altramuces: ['Altramuces', 'Lupin'], mostaza: ['Mostaza', 'Mustard'] };
 let lang = 0; try { lang = +localStorage.getItem('carta-lang') || 0; } catch (_) {}
@@ -87,16 +87,18 @@ async function show(c, i, dir = 0) {
 }
 const step = d => { spin = 0; let c = ci, i = ii + d; if (i < 0) { c = (c + cats.length - 1) % cats.length; i = cats[c].items.length - 1; } else if (i >= items().length) { c = (c + 1) % cats.length; i = 0; } show(c, i, d); };
 function paint() {
-  const it = cur(); $('name').textContent = it.n[lang]; $('price').textContent = eur(it.p);
+  const it = cur(); $('name').textContent = it.n[lang]; $('price').textContent = eur(it.p); $('mName').textContent = it.n[lang]; $('mPrice').textContent = eur(it.p); $('more').setAttribute('aria-label', `${it.n[lang]}, ${eur(it.p)}. ${t('more')}`);
   const nt = it.d ? it.d[lang] : cats[ci].note ? cats[ci].note[lang] : '', cap = s => s && s[0].toUpperCase() + s.slice(1); $('desc').textContent = cap(nt); $('desc').hidden = !nt;
   const a = $('al'); a.replaceChildren(...it.a.map(k => { const s = el('span'), im = el('img'); im.src = `i/${k}.webp`; im.alt = ''; s.append(im, AL[k][lang]); return s; })); if (!hasPhoto(it.m)) a.append(el('span', no3d(it.m) ? 'no3' : '', t(no3d(it.m) ? 'cov' : 'ill')));
   [...$('cats').children].forEach((b, k) => { b.setAttribute('aria-pressed', k === ci); if (k === ci) { const p = $('cats'); p.scrollTo({ left: b.offsetLeft - (p.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); } });
 }
 function texts() {
-  document.documentElement.lang = lang ? 'en' : 'es'; ['h1', 'lead', 'openT', 'view', 'close', 'all'].forEach(k => { $(k).textContent = t(k); }); $('reset').setAttribute('aria-label', t('reset')); $('reset').title = t('reset');
-  $('lang').textContent = lang ? 'Español' : 'English'; $('lang').setAttribute('aria-label', lang ? 'Cambiar a español' : 'Change to English'); $('prev').setAttribute('aria-label', lang ? 'Previous dish' : 'Plato anterior'); $('next').setAttribute('aria-label', lang ? 'Next dish' : 'Plato siguiente');
+  document.documentElement.lang = lang ? 'en' : 'es'; ['h1', 'lead', 'openT', 'view', 'close', 'all'].forEach(k => { $(k).textContent = t(k); }); $('reset').setAttribute('aria-label', t('reset')); $('reset').title = t('reset'); $('lessT').textContent = t('less');
+  $('lang').textContent = lang ? 'Español' : 'English'; $('lang').setAttribute('aria-label', lang ? 'Cambiar a español' : 'Change to English'); ['prev', 'prev2'].forEach(k => $(k).setAttribute('aria-label', lang ? 'Previous dish' : 'Plato anterior')); ['next', 'next2'].forEach(k => $(k).setAttribute('aria-label', lang ? 'Next dish' : 'Plato siguiente'));
   $('cats').replaceChildren(...cats.map((c, k) => { const b = el('button', '', c.t[lang]); b.onclick = () => { spin = 0; show(k, 0, 1); }; return b; }));
 }
+/* pantalla completa: el panel se reduce a una barra y se abre con un toque */
+let full = false; function setFull(on, focus) { full = on; $('dock').classList.toggle('min', on); if (focus) $(on ? 'more' : 'less').focus({ preventScroll: true }); if (!on) paint(); }
 function sheet(on) {
   const s = $('sheet'); s.hidden = !on; if (!on) return $('all').focus({ preventScroll: true }); const h = el('header'), x = el('button', '', t('back')); x.onclick = () => sheet(false); h.append(el('h2', '', t('menu')), x);
   s.replaceChildren(h, ...cats.map((c, k) => { const q = el('section'); q.append(el('h3', '', c.t[lang])); if (c.note) q.append(el('div', '', c.note[lang])); c.items.forEach((it, i) => { const b = el('button', 'it'); b.append(el('b', '', it.n[lang]), el('em', '', eur(it.p))); if (it.d) b.append(el('small', '', it.d[lang])); if (it.a.length) b.append(el('small', '', it.a.map(z => AL[z][lang]).join(', '))); if (no3d(it.m)) b.append(el('small', 'no3s', t('cov'))); b.onclick = () => { sheet(false); show(k, i, 1); }; q.append(b); }); return q; }));
@@ -144,8 +146,8 @@ let rise = 1, fit = 1, fitNow = 1;
 // tamaño inicial: la bandeja ocupa casi todo el ancho de la pantalla a la distancia actual; luego queda fijo en la mesa
 const refit = () => { if (tgt) fit = Math.min(4, Math.max(.3, 2 * Math.abs(tgt.v.z) * Math.tan(cam.fov * Math.PI / 360) * Math.min(cam.aspect, .8) * .9 / 3.1)); };
 function held(dt, snap) { // el plato flota delante de la cámara
-  const a = innerWidth / innerHeight, wide = a > 1.1, th = Math.tan(cam.fov * Math.PI / 360), poster = mode === 'poster', w = poster ? 3.15 : 3.5, d = Math.max(w / (2 * th * Math.min(a, 1.15)), (wide ? (poster ? 5.6 : 5.3) : poster ? 4.6 : 4.9) / (2 * th));
-  const q = new T.Quaternion().setFromEuler(new T.Euler((poster ? .62 : .5) + pitch, 0, 0)), v = vA.set(wide && !poster ? -Math.min(1.9, 230 / innerHeight * 2 * d * th) : 0, (poster ? -.02 : .015) * d * th * 2 - (poster ? 0 : wide ? 1.15 : .62), -d), k = snap ? 1 : 1 - Math.exp(-dt * 7);
+  const a = innerWidth / innerHeight, wide = a >= 1.25, sq = !wide && a > .72 && !full, th = Math.tan(cam.fov * Math.PI / 360), poster = mode === 'poster', w = poster ? 3.15 : 3.5, d = Math.max(w / (2 * th * Math.min(a, 1.15)), (wide ? (poster ? 5.6 : 5.3) : poster ? 4.6 : sq ? 6.6 : 4.9) / (2 * th));
+  const q = new T.Quaternion().setFromEuler(new T.Euler((poster ? .62 : .5) + pitch, 0, 0)), v = vA.set(wide && !poster && !full ? -Math.max(0, Math.min(1.9, 230 / innerHeight * 2 * d * th, d * th * a - 1.65)) : 0, (poster ? -.02 : .015) * d * th * 2 - (poster ? 0 : wide ? (full ? .7 : 1.15) : full ? 1 : sq ? -.1 : .62), -d), k = snap ? 1 : 1 - Math.exp(-dt * 7);
   root.position.lerp(v, k); root.quaternion.slerp(q, k); yaw += (0 - Math.atan2(Math.sin(yaw), Math.cos(yaw))) * (snap ? 1 : k);
 }
 function resize() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; fov(); }
@@ -159,18 +161,22 @@ async function openCam() {
   try { stream = await md.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); } catch (e) { $('open').disabled = false; return fail(/NotFound|Overconstrained/.test(e.name) ? 'none' : 'no'); }
   $('open').disabled = false; const v = $('cam'); v.srcObject = stream; try { await v.play(); } catch (_) {}
   const tr = stream.getVideoTracks()[0]; try { await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (_) {} tr.onended = () => mode === 'ar' && exit();
-  enter('ar'); first = false; tgt = null; prevN = null; seen = 0; $('frame').hidden = false; $('dock').hidden = true; hint('aim'); sc = new Scanner(v, found); fov(); lockT = performance.now();
+  enter('ar'); setFull(false); first = false; tgt = null; prevN = null; seen = 0; $('frame').hidden = false; $('dock').hidden = true; hint('aim'); sc = new Scanner(v, found); fov(); lockT = performance.now();
   try { wake = await navigator.wakeLock.request('screen'); } catch (_) {}
 }
 let lockT = 0; const fail = k => { $('err').textContent = t(k); $('err').hidden = false; };
 function enter(m) { mode = m; document.body.classList.toggle('ar', m === 'ar'); $('poster').hidden = true; $('logo').className = 'off'; $('close').hidden = false; zoom = 1; spin = 0; pitch = 0; board.visible = true; }
-function view3d() { enter('view'); $('dock').hidden = false; first = true; rise = 1; fov(); hint('turn', 3000); show(ci, ii); $('all').focus({ preventScroll: true }); }
+function view3d() { enter('view'); setFull(false); $('dock').hidden = false; first = true; rise = 1; fov(); hint('turn', 3000); show(ci, ii); $('all').focus({ preventScroll: true }); }
 function exit() {
   sc && sc.stop(); sc = null; stream && stream.getTracks().forEach(k => k.stop()); stream = null; $('cam').srcObject = null; wake && wake.release().catch(() => {}); wake = null;
   mode = 'poster'; document.body.classList.remove('ar'); $('poster').hidden = false; $('logo').className = ''; $('close').hidden = true; $('dock').hidden = true; $('frame').hidden = true; hint(); board.visible = false; zoom = 1; pitch = 0; rise = 1; first = true; fov(); held(0, true);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'ar') $('cam').play().catch(() => {}); });
-$('open').onclick = openCam; $('view').onclick = view3d; $('close').onclick = exit; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('all').onclick = () => sheet(true); $('reset').onclick = () => { zoom = 1; spin = 0; sway = 0; pitch = 0; refit(); };
+$('open').onclick = openCam; $('view').onclick = view3d; $('close').onclick = exit; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('prev2').onclick = () => step(-1); $('next2').onclick = () => step(1); $('less').onclick = () => setFull(true, true); $('more').onclick = () => setFull(false, true);
+{ // también deslizando el panel hacia abajo o la barra hacia arriba
+  let y = null; const d = $('dock'); d.addEventListener('touchstart', e => { y = e.touches[0].clientY; }, { passive: true }); d.addEventListener('touchend', e => { if (y == null) return; const k = e.changedTouches[0].clientY - y; y = null; if (!full && k > 60) setFull(true); if (full && k < -40) setFull(false); }, { passive: true });
+}
+ $('all').onclick = () => sheet(true); $('reset').onclick = () => { zoom = 1; spin = 0; sway = 0; pitch = 0; refit(); };
 $('lang').onclick = () => { lang = 1 - lang; try { localStorage.setItem('carta-lang', lang); } catch (_) {} texts(); if (cats.length) { paint(); drawBoard(); if (no3d(cur().m)) { signs.forEach(o => dishes.remove(o)); dishes.add(sign()); } } if (!$('hint').hidden) hint(); };
 
 /* ---------- bucle ---------- */
