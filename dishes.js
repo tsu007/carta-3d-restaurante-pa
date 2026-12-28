@@ -100,7 +100,7 @@ export function makeLid(tajine) {
     dish.updateMatrixWorld(true); const v = new T.Vector3(), pts = []; let R = 0, rim = 0;
     dish.traverse(o => { if (!o.isMesh) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += p.count > 4000 ? 7 : 1) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const q = Math.hypot(v.x, v.z); pts.push([q, v.y]); R = Math.max(R, q); } });
     pts.forEach(p => { if (p[0] > R * .97) rim = Math.max(rim, p[1]); });
-    const r = tajine ? R * .97 : Math.min(1.44, R * 1.09), y0 = tajine ? rim - .01 : .01; let h = tajine ? 1.05 : .6; pts.forEach(([q, y]) => { if (q < r * .97 && y > y0) h = Math.max(h, (y - y0) / top(q / r) * 1.06); }); h = Math.min(h, 1.7);
+    const r = tajine ? R * .97 : Math.min(1.44, R * 1.12), y0 = tajine ? rim - .01 : .01; let h = tajine ? 1.05 : .6; pts.forEach(([q, y]) => { if (q < r * .97 && y > y0) h = Math.max(h, (y - y0) / top(q / r) * 1.12); }); h = Math.min(h, 1.7);
     body.scale.set(r, h, r); knob.position.y = tajine ? h * .97 : h; g.userData.y0 = y0; g.userData.h = h;
   };
   return g;
