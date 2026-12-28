@@ -182,7 +182,7 @@ function frame(now) {
   root.visible = mode !== 'ar' || first; R.render(scene, cam); requestAnimationFrame(frame);
 }
 (async () => {
-  const D = await (await fetch(RESTAURANTS[0].menu)).json(); setRelief(D.relief); cats = D.cats; ci = cats.findIndex(c => c.id === 'principales'); ii = 0; texts();
+  const D = await (await fetch(RESTAURANTS[0].menu)).json(); setRelief(D.relief); cats = D.cats; ci = cats.findIndex(c => c.id === 'principales'); ii = Math.max(0, cats[ci].items.findIndex(d => d.m === 'kabsa')); texts(); // plato de portada
   await Promise.all(['400 80px Rakkas', '700 40px "Alegreya Sans"', '800 40px "Alegreya Sans"'].map(f => document.fonts.load(f).catch(() => {})));
   board.visible = false; resize(); held(0, true); requestAnimationFrame(frame); await show(ci, ii); first = true;
   window.__carta = { root, stage, cam, get s() { return { mode, first, lost: performance.now() - seen, zoom, ci, ii, yaw }; }, show, scene };
