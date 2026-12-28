@@ -88,7 +88,8 @@ h1,h2,h3{font-family:Rakkas,Georgia,serif;font-weight:400;margin:0;line-height:1
 .nav{display:flex;gap:8px;align-items:center;margin-top:10px}
 .nav button{border-radius:14px;min-height:48px;font-weight:700;background:#e8d5ae}
 .nav .ar-b{width:60px;font-size:24px;line-height:1}.nav #all{flex:1;background:#12441b;color:#fff6e0}
-.nav #reset{padding:0 14px}
+.nav #reset{padding:0;width:48px;display:grid;place-items:center}
+.al .no3{background:#d3131f;color:#fff;font-weight:700;border-radius:14px;padding:2px 12px}.it .no3s{color:#b20f1a;font-weight:700}
 .sheet{position:fixed;inset:0;z-index:6;background:var(--paper);color:var(--dark);overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(var(--sb) + 20px)}
 .sheet header{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:var(--st) 0 8px;max-width:760px;margin-inline:auto}
 .sheet h2{font-size:32px;color:#9c1c1c}.sheet h3{font-size:25px;color:#12441b;margin:22px 0 4px;border-bottom:2px solid #c9962b;padding-bottom:5px}
@@ -104,7 +105,7 @@ h1,h2,h3{font-family:Rakkas,Georgia,serif;font-weight:400;margin:0;line-height:1
   <div class="cats" id="cats" role="group"></div>
   <div class="card">
     <div class="row" aria-live="polite"><h2 id="name"></h2><div class="price" id="price"></div><p id="desc"></p><div class="al" id="al"></div></div>
-    <div class="nav"><button class="ar-b" id="prev" aria-label="Plato anterior"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar-b" id="next" aria-label="Plato siguiente"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M9 5l7 7-7 7"/></svg></button><button id="all">Ver toda la carta</button><button id="reset">Centrar</button></div>
+    <div class="nav"><button class="ar-b" id="prev" aria-label="Plato anterior"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M15 5l-7 7 7 7"/></svg></button><button id="all">Ver toda la carta</button><button id="reset" aria-label="Centrar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button class="ar-b" id="next" aria-label="Plato siguiente"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>

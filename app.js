@@ -1,7 +1,7 @@
 // Carta 3D sobre un QR. Una sola página: cámara + seguimiento (track.js) + platos (dishes.js) + datos (menu.json).
 import * as T from './v/three.module.min.js';
 import { Scanner, pose } from './track.js';
-import { build, setRelief, hasPhoto, shadow } from './dishes.js';
+import { build, setRelief, hasPhoto, shadow, makeLid } from './dishes.js';
 
 /* Restaurantes que reconoce la página. Para añadir otro: su patrón de QR y su menu.json. */
 const RESTAURANTS = [{ id: 'palestina', match: /palestina/i, menu: 'menu.json' }];
@@ -13,7 +13,7 @@ const TX = {
   aim: ['Apunta al código QR', 'Point at the QR code'], far: ['Acércate un poco más al código QR', 'Move a little closer to the QR code'], wifi: ['Ese es el QR del wifi. Apunta al de la carta', 'That is the Wi-Fi code. Point at the menu code'], other: ['Este QR no es de Restaurante Palestina', 'This code is not from Restaurante Palestina'],
   lost: ['Vuelve a apuntar al QR para dejar el plato en la mesa', 'Point at the QR again to put the dish back on the table'], turn: ['Arrastra para girar. Pellizca para ampliar', 'Drag to turn. Pinch to zoom'],
   no: ['No se ha podido usar la cámara aquí. Si acabas de dar permiso, pulsa otra vez. Si no, abre esta página en Safari o Chrome.', 'The camera could not be used here. If you just allowed it, tap again. Otherwise open this page in Safari or Chrome.'], none: ['Este dispositivo no tiene cámara disponible. Puedes ver la carta sin ella.', 'No camera was found on this device. You can still view the menu without it.'],
-  ill: ['Modelo ilustrativo', 'Illustrative model'], cov: ['Aún sin foto de este plato', 'No photo of this dish yet'], menu: ['La carta', 'The menu'], back: ['Volver al 3D', 'Back to 3D'], ask: ['Si tienes alguna alergia o intolerancia, consulta siempre a nuestro personal antes de pedir. Pan extra 0,50 €.', 'If you have any allergy or intolerance, always speak to our staff before ordering. Extra bread €0.50.']
+  ill: ['Modelo ilustrativo', 'Illustrative model'], cov: ['Sin vista 3D todavía', 'No 3D view yet'], sign: ['Vista 3D en preparación', '3D view in progress'], menu: ['La carta', 'The menu'], back: ['Volver al 3D', 'Back to 3D'], ask: ['Si tienes alguna alergia o intolerancia, consulta siempre a nuestro personal antes de pedir. Pan extra 0,50 €.', 'If you have any allergy or intolerance, always speak to our staff before ordering. Extra bread €0.50.']
 };
 const AL = { gluten: ['Gluten', 'Gluten'], crustaceos: ['Crustáceos', 'Crustaceans'], huevos: ['Huevos', 'Eggs'], pescado: ['Pescado', 'Fish'], cacahuetes: ['Cacahuetes', 'Peanuts'], soja: ['Soja', 'Soya'], lacteos: ['Lácteos', 'Milk'], apio: ['Apio', 'Celery'], frutos: ['Frutos de cáscara', 'Tree nuts'], sesamo: ['Sésamo', 'Sesame'], sulfitos: ['Sulfitos', 'Sulphites'], moluscos: ['Moluscos', 'Molluscs'], altramuces: ['Altramuces', 'Lupin'], mostaza: ['Mostaza', 'Mustard'] };
 let lang = 0; try { lang = +localStorage.getItem('carta-lang') || 0; } catch (_) {}
@@ -65,12 +65,23 @@ function drawBoard() {
 board.position.set(0, .82, -1.38); board.rotation.x = -.2; stage.add(board);
 
 /* ---------- datos y navegación ---------- */
+/* cartel delante de los platos que aún no tienen vista 3D */
+const no3d = m => /cloche/.test(m), signs = []; function sign() {
+  if (!signs[lang]) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 300; const g = c.getContext('2d'); g.fillStyle = '#fff6e0'; g.fillRect(0, 0, 1024, 300); g.strokeStyle = '#d3131f'; g.lineWidth = 22; g.strokeRect(11, 11, 1002, 278); g.textBaseline = 'middle';
+    g.lineWidth = 16; g.beginPath(); g.arc(150, 150, 84, 0, 7); g.moveTo(150 - 59, 150 + 59); g.lineTo(150 + 59, 150 - 59); g.stroke(); g.fillStyle = '#2a1710'; g.textAlign = 'center'; g.font = '800 76px "Alegreya Sans", sans-serif'; g.fillText('3D', 150, 154);
+    g.textAlign = 'left'; g.fillStyle = '#b20f1a'; g.font = '92px Rakkas, serif'; g.fillText(t('cov').replace(/ todavía| yet/, ''), 276, 106); g.fillStyle = '#2a1710'; let f = 62; do g.font = `700 ${f}px "Alegreya Sans", sans-serif`; while (g.measureText(t('sign')).width > 700 && (f -= 2)); g.fillText(t('sign').replace(/^Vista 3D e|^3D view i/, m => m.slice(-1).toUpperCase()), 276, 206);
+    const x = new T.CanvasTexture(c); x.colorSpace = T.SRGBColorSpace; x.anisotropy = 8; const w = 1.5, h = w * 300 / 1024, o = new T.Group(), p = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: x })), b = new T.Mesh(new T.BoxGeometry(w, h, .04), new T.MeshStandardMaterial({ color: '#8e0d16', roughness: .5 })); p.position.z = .022; o.add(p, b); o.position.set(0, .31, 1.12); o.rotation.x = -.42; signs[lang] = o;
+  } return signs[lang];
+}
+/* tapa que se abre */
+const lids = {}; let lid = null, lidT = 0, lidDir = 1;
 let cats = [], ci = 0, ii = 0, token = 0, main = null, side = [null, null], pop = 0;
 const items = () => cats[ci].items, cur = () => items()[ii], wrap = k => (k + items().length) % items().length;
 async function show(c, i, dir = 0) {
   ci = c; ii = i; const my = ++token; paint(); drawBoard();
   const N = items().length, ms = [cur().m, N > 2 ? items()[wrap(i - 1)].m : null, N > 1 ? items()[wrap(i + 1)].m : null], G = await Promise.all(ms.map(m => m && build(m))); if (my !== token) return;
-  dishes.clear(); main = new T.Group(); main.add(G[0]); main.position.y = .08; main.userData = { s: /^g:/.test(ms[0]) ? .8 : /^t:/.test(ms[0]) ? .95 : 1, dir }; dishes.add(main); pop = calm ? 1 : 0; side = [null, null];
+  dishes.clear(); lid = null; main = new T.Group(); main.add(G[0]); main.position.y = .08; main.userData = { s: /^g:/.test(ms[0]) ? .8 : /^t:/.test(ms[0]) ? .95 : 1, dir }; dishes.add(main); if (no3d(ms[0])) dishes.add(sign()); else if (!calm) { const k = /^taj/i.test(cur().n[0]) ? 'tajine' : 'cloche'; lid = lids[k] ||= makeLid(k === 'tajine'); lid.userData.fit(G[0]); lid.userData.fade(1); lidT = 0; lidDir = dir || 1; dishes.add(lid); } pop = calm ? 1 : 0; side = [null, null];
   [1, 2].forEach(k => { if (!G[k]) return; const w = new T.Group(); w.add(G[k], shadow(1.1, .5)); w.userData = { s: .34, go: k === 1 ? -1 : 1 }; w.position.set(k === 1 ? -1.32 : 1.32, .5, -.98); w.scale.setScalar(.34); dishes.add(w); side[k - 1] = w; });
   const C2 = (c + 1) % cats.length; build(cats[C2].items[0].m); // precarga
 }
@@ -78,17 +89,17 @@ const step = d => { spin = 0; let c = ci, i = ii + d; if (i < 0) { c = (c + cats
 function paint() {
   const it = cur(); $('name').textContent = it.n[lang]; $('price').textContent = eur(it.p);
   const nt = it.d ? it.d[lang] : cats[ci].note ? cats[ci].note[lang] : '', cap = s => s && s[0].toUpperCase() + s.slice(1); $('desc').textContent = cap(nt); $('desc').hidden = !nt;
-  const a = $('al'); a.replaceChildren(...it.a.map(k => { const s = el('span'), im = el('img'); im.src = `i/${k}.webp`; im.alt = ''; s.append(im, AL[k][lang]); return s; })); if (!hasPhoto(it.m)) a.append(el('span', '', t(/cloche/.test(it.m) ? 'cov' : 'ill')));
+  const a = $('al'); a.replaceChildren(...it.a.map(k => { const s = el('span'), im = el('img'); im.src = `i/${k}.webp`; im.alt = ''; s.append(im, AL[k][lang]); return s; })); if (!hasPhoto(it.m)) a.append(el('span', no3d(it.m) ? 'no3' : '', t(no3d(it.m) ? 'cov' : 'ill')));
   [...$('cats').children].forEach((b, k) => { b.setAttribute('aria-pressed', k === ci); if (k === ci) { const p = $('cats'); p.scrollTo({ left: b.offsetLeft - (p.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); } });
 }
 function texts() {
-  document.documentElement.lang = lang ? 'en' : 'es'; ['h1', 'lead', 'openT', 'view', 'close', 'all', 'reset'].forEach(k => { $(k).textContent = t(k); });
+  document.documentElement.lang = lang ? 'en' : 'es'; ['h1', 'lead', 'openT', 'view', 'close', 'all'].forEach(k => { $(k).textContent = t(k); }); $('reset').setAttribute('aria-label', t('reset')); $('reset').title = t('reset');
   $('lang').textContent = lang ? 'Español' : 'English'; $('lang').setAttribute('aria-label', lang ? 'Cambiar a español' : 'Change to English'); $('prev').setAttribute('aria-label', lang ? 'Previous dish' : 'Plato anterior'); $('next').setAttribute('aria-label', lang ? 'Next dish' : 'Plato siguiente');
   $('cats').replaceChildren(...cats.map((c, k) => { const b = el('button', '', c.t[lang]); b.onclick = () => { spin = 0; show(k, 0, 1); }; return b; }));
 }
 function sheet(on) {
   const s = $('sheet'); s.hidden = !on; if (!on) return $('all').focus({ preventScroll: true }); const h = el('header'), x = el('button', '', t('back')); x.onclick = () => sheet(false); h.append(el('h2', '', t('menu')), x);
-  s.replaceChildren(h, ...cats.map((c, k) => { const q = el('section'); q.append(el('h3', '', c.t[lang])); if (c.note) q.append(el('div', '', c.note[lang])); c.items.forEach((it, i) => { const b = el('button', 'it'); b.append(el('b', '', it.n[lang]), el('em', '', eur(it.p))); if (it.d) b.append(el('small', '', it.d[lang])); if (it.a.length) b.append(el('small', '', it.a.map(z => AL[z][lang]).join(', '))); b.onclick = () => { sheet(false); show(k, i, 1); }; q.append(b); }); return q; }));
+  s.replaceChildren(h, ...cats.map((c, k) => { const q = el('section'); q.append(el('h3', '', c.t[lang])); if (c.note) q.append(el('div', '', c.note[lang])); c.items.forEach((it, i) => { const b = el('button', 'it'); b.append(el('b', '', it.n[lang]), el('em', '', eur(it.p))); if (it.d) b.append(el('small', '', it.d[lang])); if (it.a.length) b.append(el('small', '', it.a.map(z => AL[z][lang]).join(', '))); if (no3d(it.m)) b.append(el('small', 'no3s', t('cov'))); b.onclick = () => { sheet(false); show(k, i, 1); }; q.append(b); }); return q; }));
   const f = el('section'); f.append(el('p', 'foot', t('ask'))); s.append(f); s.scrollTop = 0; x.focus({ preventScroll: true });
 }
 
@@ -160,7 +171,7 @@ function exit() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'ar') $('cam').play().catch(() => {}); });
 $('open').onclick = openCam; $('view').onclick = view3d; $('close').onclick = exit; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('all').onclick = () => sheet(true); $('reset').onclick = () => { zoom = 1; spin = 0; sway = 0; pitch = 0; refit(); };
-$('lang').onclick = () => { lang = 1 - lang; try { localStorage.setItem('carta-lang', lang); } catch (_) {} texts(); if (cats.length) { paint(); drawBoard(); } if (!$('hint').hidden) hint(); };
+$('lang').onclick = () => { lang = 1 - lang; try { localStorage.setItem('carta-lang', lang); } catch (_) {} texts(); if (cats.length) { paint(); drawBoard(); if (no3d(cur().m)) { signs.forEach(o => dishes.remove(o)); dishes.add(sign()); } } if (!$('hint').hidden) hint(); };
 
 /* ---------- bucle ---------- */
 let last = performance.now(), wasLost = false; const ease = x => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
@@ -178,6 +189,11 @@ function frame(now) {
   stage.rotation.y = yaw; const anch = mode === 'ar' && first && !wasLost; fitNow += ((anch ? fit : 1) - fitNow) * (1 - Math.exp(-dt * 7)); const s = zoom * fitNow * (rise < 1 ? Math.max(.001, ease(Math.min(1, rise * 1.5))) : 1); stage.scale.setScalar(s);
   if (board.visible) { const b = Math.max(0, Math.min(1, (rise - .35) / .65)); board.scale.set(1, Math.max(.001, 1 - (1 - b) ** 3), 1); }
   if (main) { main.rotation.y = spin + sway * .22; const e = Math.max(.001, ease(pop)); main.scale.setScalar(main.userData.s * (.55 + .45 * e)); main.position.x = (1 - pop) ** 2 * .9 * main.userData.dir; }
+  if (lid) { // espera a que el plato llegue, se levanta ladeándose y se desvanece
+    if (rise >= 1 && pop >= 1) lidT += dt; const u = Math.min(1, Math.max(0, (lidT - .2) / 1.05)), e = u * u * (3 - 2 * u), s = main.scale.x, D = lid.userData;
+    lid.scale.setScalar(s); lid.position.set(main.position.x + e * .55 * lidDir, main.position.y + (D.y0 + e * 1.35) * s, 0); lid.rotation.z = -e * .55 * lidDir; const f = Math.max(0, (u - .6) / .4); D.fade(1 - f * f);
+    if (u >= 1) { dishes.remove(lid); lid = null; }
+  }
   side.forEach((o, i) => { if (o && !calm) { o.position.y = .5 + Math.sin(now / 900 + i * 2) * .025; } });
   root.visible = mode !== 'ar' || first; R.render(scene, cam); requestAnimationFrame(frame);
 }

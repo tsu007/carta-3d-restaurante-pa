@@ -30,7 +30,7 @@ Cómo cambiar precios, añadir modelos GLB u otro restaurante: `LEEME.txt`.
 
 ## Cómo están hechos los platos
 
-35 modelos salen de una sola foto cada uno: un modelo de profundidad calcula el relieve y los lados que no se ven se reconstruyen con la textura del propio plato. Las bebidas, la hamburguesa y las patatas están modeladas a mano. Los platos sin foto se muestran bajo una campana.
+35 modelos salen de una sola foto cada uno: un modelo de profundidad calcula el relieve y los lados que no se ven se reconstruyen con la textura del propio plato. Las bebidas, la hamburguesa y las patatas están modeladas a mano. Los platos sin foto se muestran bajo una tapa roja con el cartel «Sin vista 3D».
 
 ## Licencias
 

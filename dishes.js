@@ -73,8 +73,40 @@ async function glb(k) {
   o.position.set(-c.x, -b.min.y, -c.z); g.add(o); g.scale.setScalar(f); const w = new T.Group(); w.add(g); return w;
 }
 function plate(c = '#f3ece0', r = 1) { return lathe([[0, .02], [r * .62, .02], [r * .7, .035], [r * .97, .12], [r, .125], [r * .99, .1], [r * .7, 0], [0, 0]], mat(c, { roughness: .3, side: T.DoubleSide })); }
+/* Sin vista 3D: tapa roja. Los tajines llevan su tapa cónica. */
+const red = () => mat('#d3131f', { metalness: .25, roughness: .28, envMapIntensity: 1.1 });
+const CONE = [[1, 0], [1, .05], [.95, .085], [.86, .15], [.74, .25], [.6, .38], [.46, .53], [.33, .68], [.22, .82], [.155, .92], [.14, .97]], CUP = [[.14, 0], [.13, .03], [.2, .1], [.23, .17], [.2, .19], [.12, .15], [0, .14]];
+function redTajine() {
+  const g = new T.Group(), c = red(), up = p => p.map(([x, y]) => [x * .95, y * 1.05 + .3]);
+  g.add(lathe([[0, .02], [.6, .02], [.88, .12], [1.02, .3], [1.03, .34], [.97, .34], [.95, .3], [0, .3]], mat('#a9532a', { roughness: .5, side: T.DoubleSide })), lathe(up(CONE), c, 96));
+  const k = lathe(CUP, c); k.position.y = 1.31; g.add(k); return g;
+}
+function bands() { // decoración pintada de la tapa de tajín
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#c8772c'; x.fillRect(0, 0, 1024, 256);
+  const row = (y, h, bg, f) => { x.fillStyle = bg; x.fillRect(0, y, 1024, h); for (let i = 0; i < 32; i++) f(i * 32 + 16, y + h / 2, h); }, dia = (a, b, r, q) => { x.fillStyle = q; x.beginPath(); x.moveTo(a, b - r); x.lineTo(a + r * .8, b); x.lineTo(a, b + r); x.lineTo(a - r * .8, b); x.fill(); };
+  row(196, 26, '#12503a', (a, b) => dia(a, b, 10, '#fbe6bd')); row(120, 52, '#fbe6bd', (a, b) => { dia(a, b, 23, '#9c1c1c'); dia(a, b, 11, '#eebb55'); }); row(76, 18, '#12503a', (a, b) => dia(a, b, 6, '#eebb55'));
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+/* Tapa que se levanta sobre los platos con vista 3D. fit() la ajusta para que no asome nada. */
+export function makeLid(tajine) {
+  const g = new T.Group(), m = tajine ? new T.MeshStandardMaterial({ map: bands(), roughness: .42, side: T.DoubleSide }) : Object.assign(brass(), { side: T.DoubleSide }), knob = new T.Group(), E = .6, dome = [];
+  for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI / 2; dome.push([Math.cos(a) ** E + .0001, Math.sin(a) ** E]); }
+  const body = lathe(tajine ? CONE : dome, m, 96); g.add(body, knob);
+  const mats = [m]; if (tajine) { const k = mat('#c8772c', { roughness: .42, side: T.DoubleSide }); mats.push(k); knob.add(lathe(CUP, k)); }
+  else { const e = new T.Mesh(new T.TorusGeometry(1, .02, 10, 96), m); e.rotation.x = Math.PI / 2; body.add(e); knob.add(mesh(new T.CylinderGeometry(.035, .06, .1, 20), m, 0, .03, 0), mesh(new T.SphereGeometry(.095, 24, 16), m, 0, .13, 0)); }
+  const top = q => { if (!tajine) return q >= 1 ? 1e-3 : (1 - q ** (2 / E)) ** (E / 2); for (let i = 1; i < CONE.length; i++) if (q >= CONE[i][0]) { const a = CONE[i], b = CONE[i - 1], w = a[0] === b[0] ? 0 : (q - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * w; } return 1; };
+  g.userData = { fade: o => mats.forEach(k => { const t = o < 1; if (k.transparent !== t) { k.transparent = t; k.needsUpdate = true; } k.opacity = o; k.depthWrite = !t; }) };
+  g.userData.fit = dish => {
+    dish.updateMatrixWorld(true); const v = new T.Vector3(), pts = []; let R = 0, rim = 0;
+    dish.traverse(o => { if (!o.isMesh) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += p.count > 4000 ? 7 : 1) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const q = Math.hypot(v.x, v.z); pts.push([q, v.y]); R = Math.max(R, q); } });
+    pts.forEach(p => { if (p[0] > R * .97) rim = Math.max(rim, p[1]); });
+    const r = tajine ? R * .97 : Math.min(1.44, R * 1.09), y0 = tajine ? rim - .01 : .01; let h = tajine ? 1.05 : .6; pts.forEach(([q, y]) => { if (q < r * .97 && y > y0) h = Math.max(h, (y - y0) / top(q / r) * 1.06); }); h = Math.min(h, 1.7);
+    body.scale.set(r, h, r); knob.position.y = tajine ? h * .97 : h; g.userData.y0 = y0; g.userData.h = h;
+  };
+  return g;
+}
 function cloche() {
-  const g = new T.Group(), b = brass(), p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * Math.PI / 2; p.push([.8 * Math.cos(a) + .0001, .62 * Math.sin(a) + .1]); }
+  const g = new T.Group(), b = red(), p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * Math.PI / 2; p.push([.8 * Math.cos(a) + .0001, .62 * Math.sin(a) + .1]); }
   g.add(plate('#f3ece0'), lathe([[.86, .06], [.87, .09], [.82, .11], ...p], b, 96), mesh(new T.SphereGeometry(.085, 24, 16), b, 0, .8, 0), mesh(new T.CylinderGeometry(.03, .05, .08, 20), b, 0, .73, 0));
   const t = new T.Mesh(new T.TorusGeometry(.79, .012, 10, 90), b); t.rotation.x = Math.PI / 2; t.position.y = .17; g.add(t); return g;
 }
@@ -117,7 +149,7 @@ function baklava() {
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const side = new T.MeshStandardMaterial({ map: t, roughness: .3 }), top = mat('#d58a2a', { roughness: .22 }), pi = [mat('#8fae3a'), mat('#6f8f2b'), mat('#b0c65a')], nut = new T.IcosahedronGeometry(.028, 0); g.add(plate('#1f5a4c'));
   [[-.36, .05, .1, .2], [.36, .05, .16, -.25], [0, .05, -.42, .05], [.02, .4, -.02, .5]].forEach(([a, y, z, ro]) => { const p = new T.Group(); p.add(mesh(new T.BoxGeometry(.52, .32, .52), [side, side, top, top, side, side], 0, .18, 0)); for (let i = 0; i < 60; i++) { const n = mesh(nut, pi[i % 3], (r() - .5) * .3, .35 + r() * .05, (r() - .5) * .3); n.rotation.set(r() * 3, r() * 3, 0); p.add(n); } p.position.set(a, y, z); p.rotation.y = ro + Math.PI / 4; g.add(p); }); return g;
 }
-const HAND = { cloche, burger, fries, baklava };
+const HAND = { 'cloche:tajin': redTajine, cloche, burger, fries, baklava };
 async function make(m) {
   if (m.startsWith('menu:')) { const k = m.slice(5), g = new T.Group(), a = await build(k), f = fries(); a.scale.multiplyScalar(.66); a.position.set(-.3, 0, .18); f.scale.setScalar(.5); f.position.set(.52, 0, -.34); g.add(a, f); if (k !== 'burger') { const c = tall('cola'); c.scale.setScalar(.62); c.position.set(-.42, 0, -.72); g.add(c); } return g; }
   if (m.startsWith('g:')) return tall(m.slice(2)); if (m.startsWith('t:')) return tea(m.slice(2));
