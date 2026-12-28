@@ -1,0 +1,21 @@
+CARTA 3D · RESTAURANTE PALESTINA
+
+PUBLICARLA (hace falta una dirección https, si no el móvil no deja usar la cámara)
+1. Sube esta carpeta entera a un alojamiento web, por ejemplo netlify.com (Netlify Drop) o GitHub Pages.
+2. Abre TU-DIRECCION/mesa.html e imprime la tarjeta A6. El QR ya lleva tu dirección.
+3. Opcional: pon también el enlace en bio.site/Restaurante.Palestina. Así sirven los QR ya impresos en la carta.
+
+El QR tiene que contener la palabra "palestina" (la tarjeta la añade sola).
+
+CAMBIAR PRECIOS O PLATOS
+Edita menu.json: "p" es el precio, "n" el nombre [español, inglés], "a" los alérgenos.
+
+AÑADIR OTRO RESTAURANTE
+En app.js, lista RESTAURANTS.
+
+LICENCIAS: three.js (MIT), jsQR (Apache 2.0), qrcode-generator (MIT), fuentes Rakkas y Alegreya Sans (OFL).
+
+PONER UN MODELO 3D COMPLETO (GLB)
+1. Guarda el modelo como d/NOMBRE.glb (NOMBRE = el de "relief" en menu.json, p. ej. d/hummus.glb). Mejor de menos de 3 MB.
+2. En menu.json, dentro de "relief" > "NOMBRE", añade "glb": true.
+La página lo centra y ajusta el tamaño sola.

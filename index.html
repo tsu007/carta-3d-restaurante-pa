@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carta 3D Palestina</title>
+<meta name="claude:search" content="Augmented reality restaurant menu for Restaurante Palestina. Open the camera, point it at a QR code on the table, and the whole menu rises from it in 3D: a round embroidered tray, a turning dish, a standing price board. Browse 77 dishes by category with prices and allergens, in Spanish or English. Also works without a camera. Also known as WebAR menu, carta 3D, QR menu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a0d18">
+<style>
+@font-face{font-family:Rakkas;src:url(v/rakkas-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Alegreya Sans;font-weight:500;src:url(v/alegreya-sans-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Alegreya Sans;font-weight:700;src:url(v/alegreya-sans-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Alegreya Sans;font-weight:800;src:url(v/alegreya-sans-latin-800-normal.woff2);font-display:swap}
+:root{color-scheme:dark;--red:#4a0d18;--ink:#fff1d8;--gold:#eebb55;--paper:#f6e9cf;--dark:#2a1710;--st:max(12px,env(safe-area-inset-top));--sb:max(14px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--red);color:var(--ink);font:500 17px/1.35 "Alegreya Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:Rakkas,Georgia,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+[hidden]{display:none!important}
+#bg,#cam,#gl{position:fixed;inset:0;width:100%;height:100%}
+#bg{background:radial-gradient(90% 62% at 50% 46%,#a52a2f 0,#74172400 100%),#4a0d18}
+#cam{object-fit:cover;opacity:0;transition:opacity .5s}
+.ar #cam{opacity:1}
+#gl{touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl" aria-label="Plato en 3D. Arrastra para girarlo."></canvas>
+
+<style>
+.poster{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(var(--st) + 52px) 22px calc(var(--sb) + 8px);transition:opacity .35s}
+.poster>*{max-width:560px;width:100%;margin-inline:auto}
+.poster h1{font-size:clamp(42px,12.5vw,64px);text-align:center;text-shadow:0 2px 22px #4a0d18}
+.poster p{margin:0 0 14px;text-align:center;font-size:18px;text-wrap:balance}
+.poster .go{pointer-events:auto;display:grid;gap:8px}
+.big{background:var(--gold);color:#3a0a12;font-weight:800;font-size:20px;border-radius:14px;min-height:58px;display:flex;align-items:center;justify-content:center;gap:12px}
+.big svg{width:26px;height:26px}
+.alt{font-weight:700;font-size:17px;border-radius:14px;min-height:50px;box-shadow:inset 0 0 0 2px #fff1d866}
+#err{background:#2a0710;border-radius:12px;padding:12px 14px;font-size:16px}
+</style>
+<main class="poster" id="poster">
+  <h1 id="h1">La carta, en 3D sobre tu mesa</h1>
+  <div class="go">
+    <p id="lead">Abre la cámara y apunta al código QR de la mesa. Los platos aparecen encima.</p>
+    <p id="err" role="alert" hidden></p>
+    <button class="big" id="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 8h3v3H8zM13.5 8H16v2.5M8 13.5V16h2.5M13.5 13.5H16V16h-2.5z"/></svg><span id="openT">Abrir la cámara</span></button>
+    <button class="alt" id="view">Ver sin cámara</button>
+  </div>
+</main>
+
+<style>
+.top{position:fixed;left:0;right:0;top:0;padding:var(--st) 12px 0;display:flex;align-items:flex-start;gap:8px;z-index:3;pointer-events:none}
+.top>*{pointer-events:auto}
+.top img{height:44px;filter:brightness(0) invert(.96) sepia(.2);pointer-events:none}
+.top span{flex:1}
+.top img.off{visibility:hidden}
+.pill{background:#2a0710d9;border-radius:22px;padding:0 15px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+
+#hint{position:fixed;left:50%;top:calc(var(--st) + 60px);transform:translateX(-50%);background:#2a0710e0;border-radius:20px;padding:9px 16px;font-weight:700;font-size:16px;text-align:center;max-width:min(88vw,430px);width:max-content;z-index:3}
+#frame{position:fixed;left:50%;top:44%;width:min(62vw,40vh);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+#frame svg{width:100%;height:100%;overflow:visible;animation:br 2.2s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.05)}}
+</style>
+<div class="top"><img src="i/logo.webp" alt="Palestina Restaurante" id="logo"><span></span>
+  <button class="pill" id="lang" aria-label="Change language to English">English</button>
+  <button class="pill" id="close" hidden>Salir</button></div>
+<div id="hint" role="status" hidden></div>
+<div id="frame" hidden><svg viewBox="0 0 100 100" fill="none" stroke="#fff1d8" stroke-width="2.6" stroke-linecap="round"><path d="M2 22V8a6 6 0 0 1 6-6h14M78 2h14a6 6 0 0 1 6 6v14M98 78v14a6 6 0 0 1-6 6H78M22 98H8a6 6 0 0 1-6-6V78"/></svg></div>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;color:var(--dark);max-width:640px;margin-inline:auto}
+.cats{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:0 12px 10px;scroll-snap-type:x proximity}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:#2a0710d9;color:var(--ink);font-weight:700;font-size:16px;border-radius:22px;padding:0 15px;scroll-snap-align:center}
+.cats button[aria-pressed=true]{background:var(--gold);color:#3a0a12}
+.card{background:var(--paper);border-radius:22px 22px 0 0;padding:14px 16px var(--sb);box-shadow:0 -6px 30px #0006}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:start;min-height:92px;align-content:start}
+.card h2{font-size:27px;color:#12441b}
+.price{font-weight:800;font-size:25px;line-height:1.1;color:#9c1c1c;white-space:nowrap}
+.card p{margin:3px 0 0;font-size:16px;line-height:1.25;color:#4b3a26;grid-column:1/-1}
+.al{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:15px;color:#4b3a26}
+.al span{display:flex;align-items:center;gap:5px}.al img{width:20px;height:20px;border-radius:50%}
+.nav{display:flex;gap:8px;align-items:center;margin-top:10px}
+.nav button{border-radius:14px;min-height:48px;font-weight:700;background:#e8d5ae}
+.nav .ar-b{width:60px;font-size:24px;line-height:1}.nav #all{flex:1;background:#12441b;color:#fff6e0}
+.nav #reset{padding:0 14px}
+.sheet{position:fixed;inset:0;z-index:6;background:var(--paper);color:var(--dark);overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(var(--sb) + 20px)}
+.sheet header{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:var(--st) 0 8px;max-width:760px;margin-inline:auto}
+.sheet h2{font-size:32px;color:#9c1c1c}.sheet h3{font-size:25px;color:#12441b;margin:22px 0 4px;border-bottom:2px solid #c9962b;padding-bottom:5px}
+.sheet section{max-width:760px;margin-inline:auto}
+.sheet header button{background:#12441b;color:#fff6e0;border-radius:22px;padding:0 18px;font-weight:700}
+.it{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;padding:9px 0;border-bottom:1px solid #d9c391;color:inherit}
+.it b{font-weight:700;font-size:18px}.it em{font-style:normal;font-weight:800;font-size:18px;color:#9c1c1c}.it small{font-size:15px;color:#4b3a26;grid-column:1/-1}
+.foot{font-size:16px;margin-top:18px}
+@media (min-aspect-ratio:11/10){.dock{left:auto;right:24px;width:min(440px,46vw)}.dock .cats{flex-wrap:wrap;overflow:visible}.card{border-radius:22px;padding-bottom:16px;margin-bottom:var(--sb)}}
+@media (max-height:640px){.row{min-height:70px}.poster h1{font-size:36px}}
+</style>
+<div class="dock" id="dock" hidden>
+  <div class="cats" id="cats" role="group"></div>
+  <div class="card">
+    <div class="row" aria-live="polite"><h2 id="name"></h2><div class="price" id="price"></div><p id="desc"></p><div class="al" id="al"></div></div>
+    <div class="nav"><button class="ar-b" id="prev" aria-label="Plato anterior"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar-b" id="next" aria-label="Plato siguiente"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M9 5l7 7-7 7"/></svg></button><button id="all">Ver toda la carta</button><button id="reset">Centrar</button></div>
+  </div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

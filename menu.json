@@ -1,0 +1,1329 @@
+{
+ "relief": {
+  "cuscus": {
+   "rim": "#733e0b",
+   "lo": -0.132,
+   "hi": 0.197
+  },
+  "hummus": {
+   "rim": "#b6b6ad",
+   "lo": -0.018,
+   "hi": 0.132
+  },
+  "beet": {
+   "rim": "#d1cdca",
+   "lo": -0.189,
+   "hi": 0.007
+  },
+  "mhamara": {
+   "rim": "#90bfc0",
+   "lo": -0.103,
+   "hi": 0.063
+  },
+  "falafel": {
+   "rim": "#3d5e4d",
+   "lo": -0.092,
+   "hi": 0.215
+  },
+  "harira": {
+   "rim": "#a8632a",
+   "lo": -0.042,
+   "hi": 0.086
+  },
+  "kabsa": {
+   "rim": "#945633",
+   "lo": -0.049,
+   "hi": 0.214
+  },
+  "tajin": {
+   "rim": "#504549",
+   "lo": -0.256,
+   "hi": -0.007
+  },
+  "fatayer": {
+   "rim": "#444544",
+   "lo": -0.049,
+   "hi": 0.164
+  },
+  "paella": {
+   "rim": "#18181a",
+   "lo": -0.058,
+   "hi": 0.189
+  },
+  "kibbeh": {
+   "rim": "#080f10",
+   "lo": -0.06,
+   "hi": 0.16
+  },
+  "paellav": {
+   "rim": "#5c2107",
+   "lo": -0.119,
+   "hi": 0.154
+  },
+  "mixta": {
+   "rim": "#5b5038",
+   "lo": -0.074,
+   "hi": 0.235
+  },
+  "fattoush": {
+   "rim": "#ccd5dd",
+   "lo": -0.188,
+   "hi": 0.259
+  },
+  "alitas": {
+   "rim": "#1b1510",
+   "lo": -0.094,
+   "hi": 0.231
+  },
+  "mutabal": {
+   "rim": "#473930",
+   "lo": -0.109,
+   "hi": 0.066
+  },
+  "nuggets": {
+   "rim": "#958071",
+   "lo": -0.092,
+   "hi": 0.233
+  },
+  "kebbeh": {
+   "rim": "#16140d",
+   "lo": -0.106,
+   "hi": 0.261
+  },
+  "tawook1": {
+   "rim": "#131719",
+   "lo": -0.096,
+   "hi": 0.163
+  },
+  "maklubeh": {
+   "rim": "#e9e3d9",
+   "lo": -0.071,
+   "hi": 0.1,
+   "drum": {
+    "H": 0.5,
+    "r": 0.82
+   }
+  },
+  "tabuleh": {
+   "rim": "#301d0e",
+   "lo": -0.045,
+   "hi": 0.194
+  },
+  "labneh": {
+   "rim": "#dac0b7",
+   "lo": -0.018,
+   "hi": 0.139
+  },
+  "parra": {
+   "rim": "#080605",
+   "lo": -0.044,
+   "hi": 0.202
+  },
+  "shakrieh": {
+   "rim": "#1d1914",
+   "lo": -0.043,
+   "hi": 0.071
+  },
+  "dawood": {
+   "rim": "#a55620",
+   "lo": -0.185,
+   "hi": 0.156
+  },
+  "frikeh": {
+   "rim": "#696c6b",
+   "lo": -0.017,
+   "hi": 0.222
+  },
+  "molokhia": {
+   "rim": "#888475",
+   "lo": -0.079,
+   "hi": 0.022
+  },
+  "kefta": {
+   "rim": "#af9396",
+   "lo": -0.258,
+   "hi": -0.033
+  },
+  "pastela": {
+   "rim": "#f5efe6",
+   "lo": -0.146,
+   "hi": 0.17
+  },
+  "pita": {
+   "rim": "#beaf97",
+   "lo": -0.031,
+   "hi": 0.325
+  },
+  "kunafeh": {
+   "rim": "#efeae2",
+   "lo": -0.024,
+   "hi": 0.194,
+   "drum": {
+    "H": 0.62,
+    "r": 0.8
+   }
+  },
+  "uzzi": {
+   "rim": "#bca184",
+   "lo": -0.105,
+   "hi": 0.458
+  },
+  "chuletas": {
+   "rim": "#c0bfb6",
+   "lo": -0.115,
+   "hi": 0.187,
+   "sq": 1
+  },
+  "shawarma": {
+   "rim": "#2f363e",
+   "lo": -0.06,
+   "hi": 0.266
+  },
+  "durum": {
+   "rim": "#f5efe6",
+   "lo": -0.027,
+   "hi": 0.165
+  }
+ },
+ "cats": [
+  {
+   "id": "ensaladas",
+   "t": [
+    "Ensaladas",
+    "Salads"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Ensalada griega",
+      "Greek salad"
+     ],
+     "d": null,
+     "p": 10.5,
+     "a": [
+      "lacteos",
+      "altramuces"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Ensalada de tabuleh",
+      "Tabbouleh salad"
+     ],
+     "d": null,
+     "p": 10.5,
+     "a": [
+      "altramuces"
+     ],
+     "m": "tabuleh"
+    },
+    {
+     "n": [
+      "Ensalada fattoush",
+      "Fattoush salad"
+     ],
+     "d": null,
+     "p": 10.5,
+     "a": [
+      "altramuces"
+     ],
+     "m": "fattoush"
+    },
+    {
+     "n": [
+      "Ensalada árabe",
+      "Arabic salad"
+     ],
+     "d": null,
+     "p": 10.5,
+     "a": [
+      "altramuces"
+     ],
+     "m": "cloche"
+    }
+   ]
+  },
+  {
+   "id": "frias",
+   "t": [
+    "Entradas frías",
+    "Cold starters"
+   ],
+   "note": [
+    "Todas con pan",
+    "All served with bread"
+   ],
+   "items": [
+    {
+     "n": [
+      "Hummus con tahine",
+      "Hummus with tahini"
+     ],
+     "d": null,
+     "p": 8.5,
+     "a": [
+      "sesamo"
+     ],
+     "m": "hummus"
+    },
+    {
+     "n": [
+      "Mutabal con tahine",
+      "Mutabal with tahini"
+     ],
+     "d": null,
+     "p": 8.5,
+     "a": [
+      "sesamo",
+      "lacteos"
+     ],
+     "m": "mutabal"
+    },
+    {
+     "n": [
+      "Hummus con carne picada",
+      "Hummus with minced meat"
+     ],
+     "d": null,
+     "p": 11,
+     "a": [
+      "sesamo"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Mutabal con remolacha",
+      "Mutabal with beetroot"
+     ],
+     "d": null,
+     "p": 8.5,
+     "a": [
+      "lacteos"
+     ],
+     "m": "beet"
+    },
+    {
+     "n": [
+      "Labneh",
+      "Labneh"
+     ],
+     "d": null,
+     "p": 8,
+     "a": [
+      "lacteos"
+     ],
+     "m": "labneh"
+    },
+    {
+     "n": [
+      "Hojas de parra",
+      "Stuffed vine leaves"
+     ],
+     "d": null,
+     "p": 8,
+     "a": [
+      "sulfitos"
+     ],
+     "m": "parra"
+    },
+    {
+     "n": [
+      "Baba ghanouj",
+      "Baba ghanoush"
+     ],
+     "d": null,
+     "p": 8.5,
+     "a": [],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Mhamara",
+      "Muhammara"
+     ],
+     "d": null,
+     "p": 10,
+     "a": [],
+     "m": "mhamara"
+    }
+   ]
+  },
+  {
+   "id": "calientes",
+   "t": [
+    "Entrantes calientes",
+    "Hot starters"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Plato de falafel",
+      "Falafel platter"
+     ],
+     "d": [
+      "Falafel con ensalada y hummus",
+      "Falafel with salad and hummus"
+     ],
+     "p": 11,
+     "a": [
+      "sesamo",
+      "gluten",
+      "altramuces"
+     ],
+     "m": "falafel"
+    },
+    {
+     "n": [
+      "Kibbeh frita",
+      "Fried kibbeh"
+     ],
+     "d": [
+      "Croquetas de trigo rellenas de carne picada, cebolla y piñones",
+      "Wheat croquettes filled with minced meat, onion and pine nuts"
+     ],
+     "p": 8.5,
+     "a": [
+      "gluten",
+      "frutos"
+     ],
+     "m": "kebbeh"
+    },
+    {
+     "n": [
+      "Uzzi con carne",
+      "Uzzi with meat"
+     ],
+     "d": [
+      "Empanada de hojaldre rellena de arroz, guisantes, carne picada y almendras",
+      "Puff pastry parcel filled with rice, peas, minced meat and almonds"
+     ],
+     "p": 13,
+     "a": [
+      "gluten",
+      "frutos"
+     ],
+     "m": "uzzi"
+    },
+    {
+     "n": [
+      "Fatayer",
+      "Fatayer"
+     ],
+     "d": [
+      "Rellenos de queso, espinacas o carne",
+      "Filled with cheese, spinach or meat"
+     ],
+     "p": 8,
+     "a": [
+      "gluten",
+      "lacteos"
+     ],
+     "m": "fatayer"
+    },
+    {
+     "n": [
+      "Plato combinado",
+      "Mixed platter"
+     ],
+     "d": [
+      "2 falafel, hummus con tahine, 2 hojas de parra, mutabal y ensalada",
+      "2 falafel, hummus with tahini, 2 stuffed vine leaves, mutabal and salad"
+     ],
+     "p": 14.5,
+     "a": [
+      "sesamo",
+      "gluten",
+      "altramuces"
+     ],
+     "m": "cloche"
+    }
+   ]
+  },
+  {
+   "id": "sopas",
+   "t": [
+    "Sopas",
+    "Soups"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Sopa de lentejas",
+      "Lentil soup"
+     ],
+     "d": null,
+     "p": 7,
+     "a": [],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Sopa de harira",
+      "Harira soup"
+     ],
+     "d": [
+      "Sopa marroquí",
+      "Moroccan soup"
+     ],
+     "p": 7.5,
+     "a": [],
+     "m": "harira"
+    },
+    {
+     "n": [
+      "Sopa de bisara",
+      "Bissara soup"
+     ],
+     "d": [
+      "Sopa marroquí",
+      "Moroccan soup"
+     ],
+     "p": 7,
+     "a": [],
+     "m": "cloche"
+    }
+   ]
+  },
+  {
+   "id": "principales",
+   "t": [
+    "Platos principales",
+    "Main courses"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Maklubeh con carne",
+      "Maqluba with meat"
+     ],
+     "d": [
+      "Arroz especiado con carne, berenjena y almendras fritas",
+      "Spiced rice with meat, aubergine and fried almonds"
+     ],
+     "p": 15.5,
+     "a": [
+      "frutos"
+     ],
+     "m": "maklubeh"
+    },
+    {
+     "n": [
+      "Maklubeh con pollo",
+      "Maqluba with chicken"
+     ],
+     "d": [
+      "Arroz especiado con pollo, berenjena y almendras fritas",
+      "Spiced rice with chicken, aubergine and fried almonds"
+     ],
+     "p": 14.5,
+     "a": [
+      "frutos",
+      "lacteos",
+      "huevos"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Kibbeh bil laban",
+      "Kibbeh bil laban"
+     ],
+     "d": null,
+     "p": 20.0,
+     "a": [
+      "gluten",
+      "lacteos",
+      "frutos",
+      "apio"
+     ],
+     "m": "kibbeh"
+    },
+    {
+     "n": [
+      "Kabsa con carne",
+      "Kabsa with meat"
+     ],
+     "d": [
+      "Arroz basmati especiado con cardamomo, pimienta, canela, azafrán y piñones fritos",
+      "Basmati rice spiced with cardamom, pepper, cinnamon and saffron, with fried pine nuts"
+     ],
+     "p": 15.5,
+     "a": [
+      "frutos",
+      "apio"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Kabsa con pollo",
+      "Kabsa with chicken"
+     ],
+     "d": [
+      "Arroz basmati especiado con cardamomo, pimienta, canela, azafrán y piñones fritos",
+      "Basmati rice spiced with cardamom, pepper, cinnamon and saffron, with fried pine nuts"
+     ],
+     "p": 14.5,
+     "a": [
+      "frutos",
+      "huevos"
+     ],
+     "m": "kabsa"
+    },
+    {
+     "n": [
+      "Shakrieh con arroz y carne",
+      "Shakriyeh with rice and meat"
+     ],
+     "d": [
+      "Yogur cocinado con cebolla, pimienta blanca, arroz, carne y mantequilla",
+      "Yoghurt cooked with onion, white pepper, rice, meat and butter"
+     ],
+     "p": 18.5,
+     "a": [
+      "lacteos",
+      "huevos"
+     ],
+     "m": "shakrieh"
+    },
+    {
+     "n": [
+      "Shakrieh con arroz y pollo",
+      "Shakriyeh with rice and chicken"
+     ],
+     "d": [
+      "Yogur cocinado con cebolla, pimienta blanca, arroz, pollo y mantequilla",
+      "Yoghurt cooked with onion, white pepper, rice, chicken and butter"
+     ],
+     "p": 17.5,
+     "a": [
+      "lacteos",
+      "huevos"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Dawood basha",
+      "Dawood basha"
+     ],
+     "d": [
+      "Albóndigas de ternera en salsa de tomate aromática con especias tradicionales, servidas con arroz o pan árabe",
+      "Beef meatballs in aromatic tomato sauce with traditional spices, served with rice or Arabic bread"
+     ],
+     "p": 19.0,
+     "a": [
+      "gluten"
+     ],
+     "m": "dawood"
+    },
+    {
+     "n": [
+      "Frikeh con carne",
+      "Freekeh with meat"
+     ],
+     "d": [
+      "Trigo pretostado cocinado con cebolla, mantequilla, especias, almendras y carne",
+      "Roasted wheat cooked with onion, butter, spices, almonds and meat"
+     ],
+     "p": 16.5,
+     "a": [
+      "gluten",
+      "lacteos",
+      "frutos"
+     ],
+     "m": "frikeh"
+    },
+    {
+     "n": [
+      "Frikeh con pollo",
+      "Freekeh with chicken"
+     ],
+     "d": [
+      "Trigo pretostado cocinado con cebolla, mantequilla, especias, almendras y pollo",
+      "Roasted wheat cooked with onion, butter, spices, almonds and chicken"
+     ],
+     "p": 15.5,
+     "a": [
+      "gluten",
+      "lacteos",
+      "frutos"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Molokhia con arroz y carne",
+      "Molokhia with rice and meat"
+     ],
+     "d": [
+      "En caldo con ajo y cilantro, servida con arroz o pan árabe",
+      "In broth with garlic and coriander, served with rice or Arabic bread"
+     ],
+     "p": 19.0,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Molokhia con arroz y pollo",
+      "Molokhia with rice and chicken"
+     ],
+     "d": [
+      "En caldo con ajo y cilantro, servida con arroz o pan árabe",
+      "In broth with garlic and coriander, served with rice or Arabic bread"
+     ],
+     "p": 17.5,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "molokhia"
+    },
+    {
+     "n": [
+      "Arroz vegetal",
+      "Vegetable rice"
+     ],
+     "d": null,
+     "p": 11.5,
+     "a": [],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Paella de marisco",
+      "Seafood paella"
+     ],
+     "d": [
+      "Arroz con mariscos frescos, en caldo aromático con azafrán y especias",
+      "Rice with fresh seafood in an aromatic broth with saffron and spices"
+     ],
+     "p": 17.5,
+     "a": [
+      "pescado",
+      "moluscos",
+      "crustaceos"
+     ],
+     "m": "paella"
+    },
+    {
+     "n": [
+      "Paella vegetal",
+      "Vegetable paella"
+     ],
+     "d": [
+      "Arroz con verduras frescas y especias, cocinado al estilo tradicional",
+      "Rice with fresh vegetables and spices, cooked the traditional way"
+     ],
+     "p": 13.5,
+     "a": [],
+     "m": "paellav"
+    }
+   ]
+  },
+  {
+   "id": "tajin",
+   "t": [
+    "Pastela, tajín y cuscús",
+    "Pastilla, tagine and couscous"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Cuscús de carne con verduras",
+      "Meat couscous with vegetables"
+     ],
+     "d": null,
+     "p": 19.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Cuscús de pollo con verduras",
+      "Chicken couscous with vegetables"
+     ],
+     "d": null,
+     "p": 17.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "cuscus"
+    },
+    {
+     "n": [
+      "Tajín vegetal",
+      "Vegetable tagine"
+     ],
+     "d": [
+      "con pan",
+      "with bread"
+     ],
+     "p": 14.0,
+     "a": [
+      "gluten"
+     ],
+     "m": "tajin"
+    },
+    {
+     "n": [
+      "Tajín de pollo con verduras",
+      "Chicken & vegetable tagine"
+     ],
+     "d": [
+      "con pan",
+      "with bread"
+     ],
+     "p": 16.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Tajín de kefta con huevo",
+      "Kefta tagine with egg"
+     ],
+     "d": [
+      "con pan",
+      "with bread"
+     ],
+     "p": 17.5,
+     "a": [
+      "gluten",
+      "huevos",
+      "frutos"
+     ],
+     "m": "kefta"
+    },
+    {
+     "n": [
+      "Pastela de pollo",
+      "Chicken pastilla"
+     ],
+     "d": null,
+     "p": 15.5,
+     "a": [
+      "huevos",
+      "cacahuetes"
+     ],
+     "m": "pastela"
+    }
+   ]
+  },
+  {
+   "id": "parrilla",
+   "t": [
+    "A la parrilla",
+    "From the grill"
+   ],
+   "note": [
+    "Todo con pan",
+    "All served with bread"
+   ],
+   "items": [
+    {
+     "n": [
+      "Sheesh tawook",
+      "Shish tawook"
+     ],
+     "d": [
+      "Plato pequeño, 1 pincho",
+      "Small plate, 1 skewer"
+     ],
+     "p": 14,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "tawook1"
+    },
+    {
+     "n": [
+      "Sheesh kebab",
+      "Shish kebab"
+     ],
+     "d": [
+      "Plato pequeño, 1 pincho",
+      "Small plate, 1 skewer"
+     ],
+     "p": 14,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Sheesh tawook",
+      "Shish tawook"
+     ],
+     "d": [
+      "3 pinchos",
+      "3 skewers"
+     ],
+     "p": 18,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Sheesh kebab",
+      "Shish kebab"
+     ],
+     "d": [
+      "3 pinchos",
+      "3 skewers"
+     ],
+     "p": 20,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Pinchitos de cordero",
+      "Lamb skewers"
+     ],
+     "d": [
+      "3 pinchos",
+      "3 skewers"
+     ],
+     "p": 22,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Parrilla mixta",
+      "Mixed grill"
+     ],
+     "d": [
+      "3 pinchos: 2 sheesh kebab y 1 tawook",
+      "3 skewers: 2 shish kebab and 1 tawook"
+     ],
+     "p": 24,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "mixta"
+    },
+    {
+     "n": [
+      "Chuletas de cordero",
+      "Lamb chops"
+     ],
+     "d": [
+      "4 piezas",
+      "4 pieces"
+     ],
+     "p": 23,
+     "a": [
+      "gluten",
+      "altramuces"
+     ],
+     "m": "chuletas"
+    }
+   ]
+  },
+  {
+   "id": "rapida",
+   "t": [
+    "Comida rápida",
+    "Fast food"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Shawarma de pollo",
+      "Chicken shawarma"
+     ],
+     "d": null,
+     "p": 6.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "shawarma"
+    },
+    {
+     "n": [
+      "Menú shawarma de pollo",
+      "Chicken shawarma meal"
+     ],
+     "d": [
+      "Con patatas fritas y refresco",
+      "With chips and a soft drink"
+     ],
+     "p": 12,
+     "a": [
+      "gluten"
+     ],
+     "m": "menu:shawarma"
+    },
+    {
+     "n": [
+      "Hamburguesa de ternera",
+      "Beef burger"
+     ],
+     "d": null,
+     "p": 6.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "burger"
+    },
+    {
+     "n": [
+      "Menú hamburguesa de ternera",
+      "Beef burger meal"
+     ],
+     "d": [
+      "Con patatas fritas",
+      "With chips"
+     ],
+     "p": 12,
+     "a": [
+      "gluten"
+     ],
+     "m": "menu:burger"
+    },
+    {
+     "n": [
+      "Dúrum de sheesh kebab",
+      "Shish kebab dürüm"
+     ],
+     "d": null,
+     "p": 7.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "durum"
+    },
+    {
+     "n": [
+      "Menú dúrum de sheesh kebab",
+      "Shish kebab dürüm meal"
+     ],
+     "d": [
+      "Con patatas fritas y refresco",
+      "With chips and a soft drink"
+     ],
+     "p": 12.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "menu:durum"
+    },
+    {
+     "n": [
+      "Dúrum de sheesh tawook",
+      "Shish tawook dürüm"
+     ],
+     "d": null,
+     "p": 7.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "cloche"
+    },
+    {
+     "n": [
+      "Menú dúrum de sheesh tawook",
+      "Shish tawook dürüm meal"
+     ],
+     "d": [
+      "Con patatas fritas y refresco",
+      "With chips and a soft drink"
+     ],
+     "p": 12.5,
+     "a": [
+      "gluten"
+     ],
+     "m": "menu:cloche"
+    },
+    {
+     "n": [
+      "Pita de falafel",
+      "Falafel pitta"
+     ],
+     "d": null,
+     "p": 6,
+     "a": [
+      "gluten"
+     ],
+     "m": "pita"
+    },
+    {
+     "n": [
+      "Menú pita de falafel",
+      "Falafel pitta meal"
+     ],
+     "d": [
+      "Con patatas fritas y refresco",
+      "With chips and a soft drink"
+     ],
+     "p": 11,
+     "a": [
+      "gluten"
+     ],
+     "m": "menu:pita"
+    },
+    {
+     "n": [
+      "Nuggets de pollo",
+      "Chicken nuggets"
+     ],
+     "d": [
+      "6 piezas, con patatas fritas",
+      "6 pieces, with chips"
+     ],
+     "p": 9.0,
+     "a": [],
+     "m": "nuggets"
+    },
+    {
+     "n": [
+      "Alitas de pollo",
+      "Chicken wings"
+     ],
+     "d": [
+      "6 piezas, con patatas fritas",
+      "6 pieces, with chips"
+     ],
+     "p": 9.0,
+     "a": [],
+     "m": "alitas"
+    },
+    {
+     "n": [
+      "Patatas fritas",
+      "Chips"
+     ],
+     "d": null,
+     "p": 4.0,
+     "a": [],
+     "m": "fries"
+    }
+   ]
+  },
+  {
+   "id": "bebidas",
+   "t": [
+    "Bebidas y zumos",
+    "Cold drinks and juices"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Refresco",
+      "Soft drink"
+     ],
+     "d": null,
+     "p": 2.4,
+     "a": [],
+     "m": "g:cola"
+    },
+    {
+     "n": [
+      "Agua mineral",
+      "Mineral water"
+     ],
+     "d": null,
+     "p": 1.6,
+     "a": [],
+     "m": "g:agua"
+    },
+    {
+     "n": [
+      "Agua con gas",
+      "Sparkling water"
+     ],
+     "d": null,
+     "p": 1.8,
+     "a": [],
+     "m": "g:gas"
+    },
+    {
+     "n": [
+      "Zumo de naranja",
+      "Orange juice"
+     ],
+     "d": null,
+     "p": 4,
+     "a": [],
+     "m": "g:naranja"
+    },
+    {
+     "n": [
+      "Limonada",
+      "Lemonade"
+     ],
+     "d": null,
+     "p": 4,
+     "a": [],
+     "m": "g:limon"
+    },
+    {
+     "n": [
+      "Ayran",
+      "Ayran"
+     ],
+     "d": null,
+     "p": 3.5,
+     "a": [
+      "lacteos"
+     ],
+     "m": "g:ayran"
+    },
+    {
+     "n": [
+      "Cerveza sin alcohol",
+      "Alcohol-free beer"
+     ],
+     "d": null,
+     "p": 2.4,
+     "a": [],
+     "m": "g:cerveza"
+    }
+   ]
+  },
+  {
+   "id": "tes",
+   "t": [
+    "Tés y café",
+    "Teas and coffee"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Té marroquí",
+      "Moroccan tea"
+     ],
+     "d": null,
+     "p": 3,
+     "a": [],
+     "m": "t:menta"
+    },
+    {
+     "n": [
+      "Té negro",
+      "Black tea"
+     ],
+     "d": null,
+     "p": 3,
+     "a": [],
+     "m": "t:negro"
+    },
+    {
+     "n": [
+      "Manzanilla",
+      "Camomile tea"
+     ],
+     "d": null,
+     "p": 3,
+     "a": [],
+     "m": "t:manzanilla"
+    },
+    {
+     "n": [
+      "Tila",
+      "Linden tea"
+     ],
+     "d": null,
+     "p": 3,
+     "a": [],
+     "m": "t:tila"
+    },
+    {
+     "n": [
+      "Té palestino",
+      "Palestinian tea"
+     ],
+     "d": null,
+     "p": 3,
+     "a": [],
+     "m": "t:palestino"
+    },
+    {
+     "n": [
+      "Té con leche",
+      "Tea with milk"
+     ],
+     "d": null,
+     "p": 3.5,
+     "a": [
+      "lacteos"
+     ],
+     "m": "t:leche"
+    },
+    {
+     "n": [
+      "Café árabe",
+      "Arabic coffee"
+     ],
+     "d": null,
+     "p": 2.4,
+     "a": [],
+     "m": "t:cafe"
+    }
+   ]
+  },
+  {
+   "id": "dulces",
+   "t": [
+    "Dulces",
+    "Desserts"
+   ],
+   "note": null,
+   "items": [
+    {
+     "n": [
+      "Kunafeh",
+      "Kunafeh"
+     ],
+     "d": null,
+     "p": 9.5,
+     "a": [],
+     "m": "kunafeh"
+    },
+    {
+     "n": [
+      "Dulce árabe",
+      "Arabic pastry"
+     ],
+     "d": null,
+     "p": 2.5,
+     "a": [],
+     "m": "baklava"
+    }
+   ]
+  }
+ ]
+}
